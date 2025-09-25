@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <button id="btn">Obtener pokemon con promesas (then)</button>
+    <div id="output"></div>
+    <script>
+        const TOTAL_POKEMON = 1025
+        const getRandomNum = () => Math.floor(Math.random() * TOTAL_POKEMON) + 1
+        function getPokemon(id) {
+            return fetch('https://pokeapi.co/api/v2/pokemon/' + id)
+                .then(response =>{ return response.json()})
+            //hace otras cosas
+        }
+        document.getElementById('btn').addEventListener('click', () => {
+            //obtener un numero aleatorio 0 al x
+            const randomNum = getRandomNum()
+            //conectarme con la api de pokemon para obtener un pokemon
+            getPokemon(randomNum).then(data => {
+                //mostrar el resultado por pantalla . ESTO LO MEJORAMOS CON ANGULAR/REACT/vUE
+                document.getElementById('output').innerHTML = `
+                <h2>${data.name}</h2>
+                <img src="${data.sprites.front_default}"/>
+                `
+            })
+            //mostrar el resultado por pantalla
+            //fin 
+
+
+        })
+    </script>
+</body>
+
+</html>
